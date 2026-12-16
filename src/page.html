@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>SPAN · 影像选片台</title>
+<link rel="icon" href="data:,">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('span.theme')||'auto'}catch{}</script>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brandgroup">
+    <div class="brand" aria-label="SPAN">
+      <svg viewBox="0 0 42 31" aria-hidden="true"><path fill="currentColor" d="M0 27 15 3h5.4L5.5 27zm9.6 0L24.5 3h5.4L15 27zm9.5 0L31.8 6.5 42 27h-6l-5-10.5L24.6 27z"/></svg>SPAN
+    </div>
+    <i class="bar"></i>
+    <button id="album" class="label"></button>
+  </div>
+  <nav aria-label="浏览模式">
+    <button data-view="single" data-ico="frame">选片</button>
+    <button data-view="compare" data-ico="compare">对比</button>
+    <button data-view="all" data-ico="tiles">总览</button>
+  </nav>
+  <div class="topactions">
+    <button id="keys" class="icon" aria-label="快捷键 (?)" data-ico="keyboard"></button>
+    <button id="theme" class="icon" aria-label="切换外观" data-ico="moon"></button>
+    <i class="bar"></i>
+    <button id="import" data-ico="import"><span>导入</span></button>
+    <button id="export" data-ico="export" class="primary"><span>导出</span></button>
+  </div>
+</header>
+<main>
+  <section id="viewer" aria-label="影像预览">
+    <div id="viewport">
+      <div id="surface">
+        <div id="under" class="pane"><img alt=""></div>
+        <div id="over" class="pane"><img alt=""></div>
+        <div id="guides" aria-hidden="true"></div>
+        <div id="divider" hidden><span data-ico="split"></span></div>
+        <input aria-label="左右对比位置" type="range" id="wipe" min="0" max="100" value="50" hidden>
+        <div class="tag" id="tagA" hidden></div>
+        <div class="tag" id="tagB" hidden></div>
+      </div>
+      <div id="loupe" hidden><b></b><output></output></div>
+      <div class="empty" id="empty" hidden>
+        <div data-ico="frame"></div><strong></strong><p></p><button class="primary"></button>
+      </div>
+      <button class="icon" id="leave" aria-label="退出专注模式 (Esc)" data-ico="shrink" hidden></button>
+    </div>
+    <div class="tools">
+      <div class="group">
+        <button id="zoomOut" class="icon" data-ico="minus" aria-label="缩小 (-)"></button>
+        <button id="fit" aria-label="重置缩放 (0)">适应</button>
+        <button id="zoomIn" class="icon" data-ico="plus" aria-label="放大 (+)"></button>
+        <button id="swap" data-ico="swap" hidden>交换</button>
+      </div>
+      <div class="group center">
+        <button id="prev" class="icon" aria-label="上一张 (←)" data-ico="left"></button>
+        <output id="count"></output>
+        <button id="next" class="icon" aria-label="下一张 (→)" data-ico="right"></button>
+      </div>
+      <div class="group right">
+        <button id="layout" class="icon" data-ico="compare" aria-label="对比方式" hidden></button>
+        <button id="dropper" class="icon" aria-label="取色 (I)" data-ico="dropper"></button>
+        <button id="grid" class="icon" aria-label="构图辅助线 (G)" data-ico="grid"></button>
+        <i class="bar"></i>
+        <button id="focus" class="icon" aria-label="专注看图 (F)" data-ico="expand"></button>
+      </div>
+    </div>
+  </section>
+  <aside id="info" aria-label="照片信息">
+    <div class="summary">
+      <div class="row">
+        <h1 id="title"></h1>
+        <button class="icon" id="edit" aria-label="修改标题" data-ico="pencil"></button>
+      </div>
+      <div id="file"></div>
+      <div class="ratings">
+        <div id="stars" aria-label="星级"></div>
+        <div class="marks">
+          <button id="pick" aria-label="入选 (P)" class="icon" data-ico="flag"></button>
+          <button id="reject" aria-label="淘汰 (X)" class="icon" data-ico="x"></button>
+        </div>
+      </div>
+    </div>
+    <section class="histogram">
+      <div class="row"><h2>直方图</h2><button class="label small" id="channel">RGB</button></div>
+      <canvas id="hist" aria-label="照片的色阶分布"></canvas>
+    </section>
+    <section class="colors">
+      <div class="row"><h2>画面色板</h2><button class="icon" id="copy" aria-label="复制整组色值" data-ico="copy"></button></div>
+      <div id="swatches"></div>
+    </section>
+    <section class="note">
+      <div class="row"><label for="memo">选片笔记</label><output id="save"></output></div>
+      <textarea spellcheck="false" id="memo" placeholder="写下想留住的细节…" maxlength="600"></textarea>
+    </section>
+  </aside>
+  <section id="film" aria-label="胶片带">
+    <div id="filmhead">
+      <div id="filters"></div>
+      <div class="group">
+        <button id="sort" class="label" aria-label="排序"></button>
+        <i class="bar"></i>
+        <div class="size" data-ico="picture"><input id="size" aria-label="缩略图大小" type="range" min="0" max="100" value="35"></div>
+      </div>
+    </div>
+    <div id="strip"></div>
+  </section>
+</main>
+<div id="popup" class="popover" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="tip" role="tooltip" hidden></div>
+<div id="drag" hidden data-ico="import">松开鼠标，导入照片</div>
+<input id="picker" type="file" multiple accept="image/jpeg,image/png,image/avif,image/webp,image/gif,image/bmp" hidden>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row"><h2 id="dialogTitle"></h2><button id="close" class="icon" aria-label="关闭" data-ico="x"></button></div>
+  <div id="body"></div>
+</dialog>
+<script id="sheets" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body>
+</html>
