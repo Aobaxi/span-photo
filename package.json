@@ -1,12 +1,14 @@
 {
   "name": "span-photo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "build": "node build.cjs",
+    "pretest": "node build.cjs",
     "test": "node verify.cjs"
   },
   "devDependencies": {
     "playwright-core": "1.64.0"
-  }
+  },
+  "license": "MIT"
 }
