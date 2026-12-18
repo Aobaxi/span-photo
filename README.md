@@ -2,11 +2,13 @@
 
 把一组照片拖进浏览器，逐张打星、并排挑片，导出带色板的 JPG 小样和 CSV 笔记。照片保存在当前浏览器，原文件保持原样。
 
-[单文件程序](index.html) · [手机预览](docs/mobile.jpg) · [测试脚本](verify.cjs)
+**[下载离线版（ZIP）](https://github.com/Aobaxi/span-photo/releases/download/v1.0.0/span-photo.zip)** · [校验值与版本说明](https://github.com/Aobaxi/span-photo/releases/tag/v1.0.0)
+
+解压到固定目录，用 Edge 或 Chrome 打开 index.html。按 1 到 5 打星，按 C 对比。换浏览器或移动文件前先导出 CSV，保留选片记录。
+
+[手机预览](docs/mobile.jpg) · [测试脚本](verify.cjs)
 
 ![SPAN 的选片视图、RGB 直方图和底部胶片带](docs/desktop.jpg)
-
-下载仓库中的 `index.html` 后用浏览器打开即可，无需账号或服务器。
 
 ## 选一组片子
 
